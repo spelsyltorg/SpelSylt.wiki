@@ -22,3 +22,6 @@ When you then have your `SpelSylt::CSSThread` object you call `SpelSylt::CSSThre
 
 ### Worker intervals
 Workers also have a utility function for setting an interval at which the work should be done. This is expressed in milliseconds and you set it through calling `SpelSylt::CAsyncWorker::SetInterval(FWorkInterval)`. These do exactly what their name implies and ensures that the worker will not do any work until the set amount of time has passed since the last working time.
+
+## Operations
+_**TBD**_
