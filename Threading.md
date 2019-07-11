@@ -11,6 +11,8 @@ To start a thread you call `SpelSylt::CSSThread::Start` and you can tell it to s
 
 Not calling stop will potentially lead to you application freezing when trying to call the destructor for the thread object.
 
+An important caveat to the SpelSylt threads is that they can only store workers that total up to 1kB of data.
+
 ## Workers
 A worker is continuously running from the moment it is added (and the thread is started) until the thread is stopped. You create a custom made worker by deriving from `SpelSylt::CAsyncWorker` and overriding the `void SpelSylt::CAsyncWorker::DoWork()` function. 
 
