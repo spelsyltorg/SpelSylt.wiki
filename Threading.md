@@ -2,6 +2,15 @@
 
 SpelSylt has its own system for creating and running threads and uses the contexts of **workers** and **operations**.
 
+## The CSSThread Object
+
+To create a thread you simply declare a `SpelSylt::CSSThread` object. These are **non-copyable**.
+You can add workers through the method explained under the **Workers** category of this page.
+
+To start a thread you call `SpelSylt::CSSThread::Start` and you can tell it to stop execution by calling `SpelSylt::CSSThread::RequestStop`. Due to the nature of threaded operations this does not mean the thread will immediately stop what its doing, instead it will finish it's remaining work. You can check if the thread is fully stopped by calling the `SpelSylt::CSSThread::HaveStopped` function which returns `true` if stopped and `false` if still running.
+
+Not calling stop will potentially lead to you application freezing when trying to call the destructor for the thread object.
+
 ## Workers
 A worker is continuously running from the moment it is added (and the thread is started) until the thread is stopped. You create a custom made worker by deriving from `SpelSylt::CAsyncWorker` and overriding the `void SpelSylt::CAsyncWorker::DoWork()` function. 
 
