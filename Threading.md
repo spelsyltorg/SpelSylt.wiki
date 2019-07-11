@@ -3,7 +3,7 @@
 SpelSylt has its own system for creating and running threads and uses the contexts of **workers** and **operations**.
 
 ## Workers
-A worker is continuously running from the moment it is added until the thread is stopped. You create a custom made worker by deriving from `SpelSylt::CAsyncWorker` and overriding the `void SpelSylt::CAsyncWorker::DoWork()` function. 
+A worker is continuously running from the moment it is added (and the thread is started) until the thread is stopped. You create a custom made worker by deriving from `SpelSylt::CAsyncWorker` and overriding the `void SpelSylt::CAsyncWorker::DoWork()` function. 
 
 All data and services that your worker should use should be injected to it through its constructor. **It is your responsibility to ensure that these are thread safe**.
 
